@@ -38,10 +38,10 @@ jobs:
 
       - name: Run Unit Tests & Assemble Signed Release APK
         env:
-          KOBODECK_KEYSTORE_PATH: ${{ runner.temp }}/kanapopo-signing.jks
-          KOBODECK_KEYSTORE_PASSWORD: ${{ secrets.KANAPOPO_KEYSTORE_PASSWORD }}
-          KOBODECK_KEY_ALIAS: ${{ secrets.KANAPOPO_KEY_ALIAS }}
-          KOBODECK_KEY_PASSWORD: ${{ secrets.KANAPOPO_KEY_PASSWORD }}
+          MOMOJI_KEYSTORE_PATH: ${{ runner.temp }}/kanapopo-signing.jks
+          MOMOJI_KEYSTORE_PASSWORD: ${{ secrets.KANAPOPO_KEYSTORE_PASSWORD }}
+          MOMOJI_KEY_ALIAS: ${{ secrets.KANAPOPO_KEY_ALIAS }}
+          MOMOJI_KEY_PASSWORD: ${{ secrets.KANAPOPO_KEY_PASSWORD }}
         run: gradle testDebugUnitTest assembleRelease
 
       - name: Clean Up Temporary Keystore
@@ -51,12 +51,12 @@ jobs:
       - name: Stage & Verify Signed APK
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/KoboDeck-BT-Keyboard.apk
-          keytool -printcert -jarfile dist/KoboDeck-BT-Keyboard.apk | grep "SHA256:"
-          ls -lh dist/KoboDeck-BT-Keyboard.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/Momoji-BT-Keyboard.apk
+          keytool -printcert -jarfile dist/Momoji-BT-Keyboard.apk | grep "SHA256:"
+          ls -lh dist/Momoji-BT-Keyboard.apk
 
       - name: Upload Bluetooth Keyboard APK
         uses: actions/upload-artifact@v4
         with:
-          name: KoboDeck-BT-Keyboard-APK
-          path: dist/KoboDeck-BT-Keyboard.apk
+          name: Momoji-BT-Keyboard-APK
+          path: dist/Momoji-BT-Keyboard.apk

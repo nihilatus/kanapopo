@@ -7,17 +7,17 @@ plugins {
 val baseVersionCode = 100
 val baseVersionName = "0.1.0"
 val ciRunNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull()
-val resolvedVersionCode = System.getenv("KOBODECK_BTKB_VERSION_CODE")?.toIntOrNull()
+val resolvedVersionCode = System.getenv("MOMOJI_BTKB_VERSION_CODE")?.toIntOrNull()
     ?: if (ciRunNumber != null && ciRunNumber > 0) (baseVersionCode + ciRunNumber) else baseVersionCode
-val resolvedVersionName = System.getenv("KOBODECK_BTKB_VERSION_NAME")?.takeIf { it.isNotBlank() }
+val resolvedVersionName = System.getenv("MOMOJI_BTKB_VERSION_NAME")?.takeIf { it.isNotBlank() }
     ?: if (ciRunNumber != null && ciRunNumber > 0) "$baseVersionName-r$ciRunNumber" else baseVersionName
 
 android {
-    namespace = "com.kobodeck.btkeyboard"
+    namespace = "com.momoji.btkeyboard"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.kobodeck.btkeyboard"
+        applicationId = "com.momoji.btkeyboard"
         minSdk = 28
         targetSdk = 35
         versionCode = resolvedVersionCode
@@ -25,21 +25,24 @@ android {
     }
 
     signingConfigs {
-        create("kobodeck") {
-            val customStorePath = System.getenv("KOBODECK_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
-            storeFile = if (customStorePath != null) file(customStorePath) else file("kobodeck-signing.jks")
-            storePassword = System.getenv("KOBODECK_KEYSTORE_PASSWORD")?.takeIf { it.isNotBlank() } ?: "kobodeck"
-            keyAlias = System.getenv("KOBODECK_KEY_ALIAS")?.takeIf { it.isNotBlank() } ?: "kobodeck"
-            keyPassword = System.getenv("KOBODECK_KEY_PASSWORD")?.takeIf { it.isNotBlank() } ?: "kobodeck"
-            enableV1Signing = true
-            enableV2Signing = true
-            enableV3Signing = true
+        val customStorePath = System.getenv("MOMOJI_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+        val customStoreFile = customStorePath?.let { file(it) }
+        if (customStoreFile != null && customStoreFile.exists()) {
+            create("momojiRelease") {
+                storeFile = customStoreFile
+                storePassword = System.getenv("MOMOJI_KEYSTORE_PASSWORD")?.takeIf { it.isNotBlank() } ?: ""
+                keyAlias = System.getenv("MOMOJI_KEY_ALIAS")?.takeIf { it.isNotBlank() } ?: ""
+                keyPassword = System.getenv("MOMOJI_KEY_PASSWORD")?.takeIf { it.isNotBlank() } ?: ""
+                enableV1Signing = true
+                enableV2Signing = true
+                enableV3Signing = true
+            }
         }
     }
 
     buildTypes {
         getByName("debug") {
-            signingConfig = signingConfigs.getByName("kobodeck")
+            signingConfig = signingConfigs.findByName("momojiRelease") ?: signingConfigs.getByName("debug")
         }
         getByName("release") {
             isMinifyEnabled = true
@@ -48,7 +51,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("kobodeck")
+            signingConfig = signingConfigs.findByName("momojiRelease") ?: signingConfigs.getByName("debug")
         }
     }
 

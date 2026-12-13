@@ -2,10 +2,10 @@
 <data-extraction-rules>
     <!-- Exclude device-bound Bluetooth pairing MAC records and local adapter names from cloud backup and device transfer -->
     <cloud-backup>
-        <exclude domain="sharedpref" path="kobodeck_bt_kb_prefs.xml" />
-        <exclude domain="sharedpref" path="kobodeck_keyboard_prefs.xml" />
+        <exclude domain="sharedpref" path="momoji_bt_kb_prefs.xml" />
+        <exclude domain="sharedpref" path="momoji_keyboard_prefs.xml" />
     </cloud-backup>
     <device-transfer>
-        <exclude domain="sharedpref" path="kobodeck_bt_kb_prefs.xml" />
+        <exclude domain="sharedpref" path="momoji_bt_kb_prefs.xml" />
     </device-transfer>
 </data-extraction-rules>

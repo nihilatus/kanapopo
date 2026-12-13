@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">KoboDeck BT KB</string>
+    <string name="app_name">Momoji BT KB</string>
 
     <!-- Top App Bar & Brand -->
     <string name="action_edit_device_name_desc">修改鍵盤名稱（目前為 %1$s）</string>
@@ -48,7 +48,7 @@
 
     <!-- Permission Rationale Dialog -->
     <string name="dialog_permission_title">需要「鄰近裝置」藍牙權限</string>
-    <string name="dialog_permission_body">KoboDeck BT KB 僅使用 Android 藍牙權限（BLUETOOTH_CONNECT 與 BLUETOOTH_ADVERTISE）在本機模擬標準 BLE HID (0x1812) 實體鍵盤，供 Kobo 閱讀器或電腦連線輸入。\n\n• 完全離線運作，不申請網路權限\n• 不存取位置（GPS）資訊，亦不掃描周圍裝置\n• 所有按鍵僅直接傳送至您配對的主機，不收集或上傳任何輸入內容</string>
+    <string name="dialog_permission_body">Momoji BT KB 僅使用 Android 藍牙權限（BLUETOOTH_CONNECT 與 BLUETOOTH_ADVERTISE）在本機模擬標準 BLE HID (0x1812) 實體鍵盤，供 Kobo 閱讀器或電腦連線輸入。\n\n• 完全離線運作，不申請網路權限\n• 不存取位置（GPS）資訊，亦不掃描周圍裝置\n• 所有按鍵僅直接傳送至您配對的主機，不收集或上傳任何輸入內容</string>
     <string name="dialog_permission_confirm">繼續授權</string>
     <string name="dialog_permission_later">稍後再說</string>
 

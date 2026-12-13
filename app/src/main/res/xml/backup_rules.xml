@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
     <!-- Exclude device-bound Bluetooth pairing metadata and preferences from legacy Android Auto Backup -->
-    <exclude domain="sharedpref" path="kobodeck_bt_kb_prefs.xml" />
-    <exclude domain="sharedpref" path="kobodeck_keyboard_prefs.xml" />
+    <exclude domain="sharedpref" path="momoji_bt_kb_prefs.xml" />
+    <exclude domain="sharedpref" path="momoji_keyboard_prefs.xml" />
 </full-backup-content>

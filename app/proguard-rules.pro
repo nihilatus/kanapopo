@@ -1,12 +1,12 @@
-# R8 / ProGuard rules for KoboDeck BT KB Release builds
+# R8 / ProGuard rules for Momoji BT KB Release builds
 
 # Preserve enum values() / valueOf() used by SharedPreferences storage keys
--keepclassmembers enum com.kobodeck.btkeyboard.hid.BlePowerOnReconnectMode {
+-keepclassmembers enum com.momoji.btkeyboard.hid.BlePowerOnReconnectMode {
     public static **[] values();
     public static ** valueOf(java.lang.String);
 }
 
--keepclassmembers enum com.kobodeck.btkeyboard.keyboard.KeyboardLayoutType {
+-keepclassmembers enum com.momoji.btkeyboard.keyboard.KeyboardLayoutType {
     public static **[] values();
     public static ** valueOf(java.lang.String);
 }

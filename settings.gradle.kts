@@ -16,5 +16,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "KoboDeckBtKeyboard"
+rootProject.name = "MomojiBtKeyboard"
 include(":app")

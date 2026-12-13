@@ -1,10 +1,10 @@
-# KoboDeck BT Keyboard (BLE HOGP JIS 109A / 中文注音)
+# Momoji BT Keyboard (BLE HOGP JIS 109A / 中文注音)
 
 將 Android 手機（Android 9+ / API 28+）透過原生 BLE GATT Server 模擬為 **標準 BLE HID（HOGP `0x1812`）鍵盤**，支援 **日規 JIS 109A** 與 **中文美規 US ANSI + 台灣注音** 雙版面，並提供 Pomera 風格 OLED 低眩光全螢幕橫向鍵盤。
 
 ## 功能特色
 
-- **純 BLE HID over GATT Profile (HOGP v1.0)**：循序註冊 `0x180A`（Device Info）→ `0x180F`（Battery）→ `0x1812`（HID）服務，免觸發系統可被搜尋視窗，直接相容 KoboDeck、Linux、Windows、macOS 與平板。
+- **純 BLE HID over GATT Profile (HOGP v1.0)**：循序註冊 `0x180A`（Device Info）→ `0x180F`（Battery）→ `0x1812`（HID）服務，免觸發系統可被搜尋視窗，直接相容 Momoji、Linux、Windows、macOS 與平板。
 - **完整 JIS 109A 與雙版面切換**：65-byte BLE Report Map 宣告 `0x00..0xE7`（無 Report ID），支援 `半/全`、`かな`、`英数`、`変換`、`無変換`、`¥|`、`\_`（ろ）、L 型 JIS Enter，並可一鍵切換為中文 US ANSI + 41 個注音符號版面。
 - **專為長文與除錯設計的控制工具**：模擬實體鍵盤斷電／開機重連策略、即時 HOGP 握手診斷（廣播／Protocol Mode／`0x2A4D` & `0x2A22` 訂閱／Report Map 讀取進度／主機 LED）、自訂藍牙廣播名稱與退出自動還原。
 - **長文打字手感**：多點觸控 Shift / Left Ctrl / Right Ctrl / Alt 組合鍵、單擊黏滯與雙擊 Shift Lock、方向鍵與刪除鍵自動連發、右上角返回鍵雙擊或 0.4 秒長按防誤觸退出。
@@ -58,7 +58,7 @@ MainActivity（生命週期 / 系統廣播 / 權限 / 全螢幕切換）
 
 簽署版 APK 產出路徑：`app/build/outputs/apk/release/app-release.apk`。
 
-## 與 KoboDeck 配對使用
+## 與 Momoji 配對使用
 
 1. 開啟 App 並授予藍牙權限，確認 **「BLE HID 廣播 (UUID 0x1812)」** 已開啟。
 2. 在 Kobo 端開啟 **`[ ☰ 設定 ] → [ 接続 ]`**，掃描並配對此手機（若先前配對過無法連線，請兩端先「忘記裝置」）。
