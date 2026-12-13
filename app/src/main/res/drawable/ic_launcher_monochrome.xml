@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Minimalist monochrome keyboard glyph scaled cleanly inside the 72dp adaptive safe zone -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M28,36h52c3.31,0 6,2.69 6,6v24c0,3.31 -2.69,6 -6,6H28c-3.31,0 -6,-2.69 -6,-6V42C22,38.69 24.69,36 28,36zM28,41c-0.55,0 -1,0.45 -1,1v24c0,0.55 0.45,1 1,1h52c0.55,0 1,-0.45 1,-1V42c0,-0.55 -0.45,-1 -1,-1H28z" />
+    <!-- Top keycap row -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M31,45h6v5h-6zM40,45h6v5h-6zM49,45h6v5h-6zM58,45h6v5h-6zM67,45h10v5h-10z" />
+    <!-- Middle keycap row -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M31,52h8v5h-8zM42,52h6v5h-6zM51,52h6v5h-6zM60,52h6v5h-6zM69,52h8v5h-8z" />
+    <!-- Bottom spacebar row -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M31,59h8v5h-8zM42,59h24v5h-24zM69,59h8v5h-8z" />
+</vector>

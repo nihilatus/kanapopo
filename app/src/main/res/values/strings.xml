@@ -1,0 +1,59 @@
+<resources>
+    <string name="app_name">KoboDeck BT KB</string>
+
+    <!-- Top App Bar & Brand -->
+    <string name="action_edit_device_name_desc">修改鍵盤名稱（目前為 %1$s）</string>
+    <string name="privacy_button_content_desc">檢視隱私與權限說明</string>
+    <string name="privacy_chip_label">離線隱私</string>
+
+    <!-- Layout Launcher -->
+    <string name="section_keyboard_layout">鍵盤配置</string>
+    <string name="layout_jis_label">日規 JIS (109A)</string>
+    <string name="layout_jis_content_desc">以日規 JIS 109A 配置開啟橫向鍵盤</string>
+    <string name="layout_zh_us_label">中文 (US + 注音)</string>
+    <string name="layout_zh_us_content_desc">以中文美規 US 加注音配置開啟橫向鍵盤</string>
+
+    <!-- Status & Diagnostics -->
+    <string name="report_map_progress_label">Report Map (0x2A4B) 讀取進度</string>
+    <string name="action_open_app_settings">前往系統設定授予藍牙權限</string>
+    <string name="permission_permanently_denied_hint">系統已封鎖藍牙權限詢問，請前往「應用程式資訊 → 權限 → 鄰近裝置」允許後返回即可自動連線。</string>
+
+    <!-- Power & Reconnect -->
+    <string name="section_keyboard_power">鍵盤模擬電源</string>
+    <string name="switch_keyboard_power_desc">切換鍵盤模擬電源開關</string>
+    <string name="section_reconnect_policy">開機後重連策略</string>
+    <string name="reconnect_advertise_only">僅重啟廣播</string>
+    <string name="reconnect_advertise_only_desc">開機後僅重啟 BLE 廣播，由 Kobo 主動重連</string>
+    <string name="reconnect_advertise_and_connect">廣播＋主動重連</string>
+    <string name="reconnect_advertise_and_connect_desc">開機後重啟廣播並主動連線至上次主機</string>
+
+    <!-- Device Name Dialog -->
+    <string name="dialog_device_name_title">修改藍牙鍵盤名稱</string>
+    <string name="dialog_device_name_desc">設定被搜尋時顯示的鍵盤名稱（建議使用簡短英文，最多 %1$d 字）。關閉 App 後會自動還原手機原本的藍牙名稱。</string>
+    <string name="dialog_device_name_placeholder">例如 KanaPoPo</string>
+    <string name="dialog_device_name_counter">%1$d / %2$d</string>
+    <string name="action_apply">套用</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_restore_default_name">重設為預設名稱 (KanaPoPo)</string>
+
+    <!-- BLE Advertising -->
+    <string name="section_ble_advertising">BLE HID 廣播 (UUID 0x1812)</string>
+    <string name="switch_ble_advertising_desc">切換 BLE HID 廣播</string>
+    <string name="action_disconnect_host">中斷目前連線</string>
+
+    <!-- Bonded Hosts -->
+    <string name="section_bonded_hosts">已配對主機（點擊連線）</string>
+    <string name="action_refresh_hosts">重新整理</string>
+    <string name="action_refresh_hosts_desc">重新整理已配對主機清單</string>
+
+    <!-- Permission Rationale Dialog -->
+    <string name="dialog_permission_title">需要「鄰近裝置」藍牙權限</string>
+    <string name="dialog_permission_body">KoboDeck BT KB 僅使用 Android 藍牙權限（BLUETOOTH_CONNECT 與 BLUETOOTH_ADVERTISE）在本機模擬標準 BLE HID (0x1812) 實體鍵盤，供 Kobo 閱讀器或電腦連線輸入。\n\n• 完全離線運作，不申請網路權限\n• 不存取位置（GPS）資訊，亦不掃描周圍裝置\n• 所有按鍵僅直接傳送至您配對的主機，不收集或上傳任何輸入內容</string>
+    <string name="dialog_permission_confirm">繼續授權</string>
+    <string name="dialog_permission_later">稍後再說</string>
+
+    <!-- Privacy & Data Safety Dialog -->
+    <string name="dialog_privacy_title">隱私與資料安全說明</string>
+    <string name="dialog_privacy_body">本應用程式遵循 Google Play 資料最小化與隱私透明原則：\n\n1. 零網路存取：未宣告 INTERNET 權限，所有按鍵事件與 BLE GATT 通訊皆於本機完成，絕不傳送至任何外部伺服器。\n\n2. 最小權限範圍：僅於 Android 12+ 請求 BLUETOOTH_CONNECT 與 BLUETOOTH_ADVERTISE 以提供 BLE 鍵盤廣播與連線，不要求定位或儲存空間權限。\n\n3. 本機偏好隔離：鍵盤配置與已配對主機訂閱紀錄僅存放於裝置私有空間，並透過 Android 資料擷取規則排除於雲端備份之外。\n\n4. 藍牙名稱還原：若您設定自訂鍵盤名稱，本程式於關閉時會嘗試自動還原手機原本的藍牙名稱。</string>
+    <string name="action_close">了解</string>
+</resources>
